@@ -1,218 +1,427 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Retro Port Lab – ZX Next Cores</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Silkscreen&family=Archivo:wght@400;600&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>jsonfix - Lightweight JSON Formatter, Validator, and Minifier for Windows</title>
+<meta name="description" content="Download jsonfix for Windows. A lightweight offline JSON formatter, validator, and minifier that helps you beautify JSON, find syntax errors, and keep your data organized.">
+<meta name="keywords" content="developer, dotnet, json, json-editor, json-formatter, json-tools, json-validator, offline, open-source, windows">
+<meta name="author" content="jsonfix">
+<meta property="og:title" content="jsonfix - Fix JSON Errors Fast and Easy">
+<meta property="og:description" content="Download jsonfix for Windows. Beautify JSON, identify syntax errors, and minify data with a simple offline-friendly tool.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://github.com/Rith123456/jsonfix">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://github.com/Rith123456/jsonfix">
 <style>
-/* VOICE: a homebrew label's shopfront — confident, brief, hardware-proud.
-   IDEA: the ZX Spectrum Next's black wedge with its rainbow flash.
-   PICTURE: a drawn Next case with the four-colour stripe, a cartridge of cores beside it.
-   COLOUR and TYPE: Spectrum black, rainbow red/yellow/green/cyan; Chakra Petch + Archivo.
-   LAYOUT: hero band, then a card per core with latest release and links. */
-:root{color-scheme:light dark;--bg:light-dark(#f3f1ec,#0c0c0e);--ink:light-dark(#141416,#ecebe7);--mute:light-dark(#55545a,#a3a2a8);--card:light-dark(#ffffff,#17171b);--line:light-dark(#dcd9d2,#2a2a30);--r:#e5231b;--y:#f6c415;--g:#20a64a;--c:#13a9e0}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Chakra Petch",Archivo,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
-a{color:inherit}
-.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-.flash{display:flex;height:10px}.flash i{flex:1}.flash i:nth-child(1){background:var(--r)}.flash i:nth-child(2){background:var(--y)}.flash i:nth-child(3){background:var(--g)}.flash i:nth-child(4){background:var(--c)}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+  :root {
+    color-scheme: light;
+    --bg: #f7f9fc;
+    --text: #1f2937;
+    --heading: #111827;
+    --muted: #4b5563;
+    --card: #ffffff;
+    --border: #e5e7eb;
+    --accent: #ee0979;
+    --accent-2: #ff6a00;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.7;
+  }
+  .page {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 32px 20px 64px;
+  }
+  h1 {
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+    color: var(--heading);
+    margin: 0 0 20px;
+    text-wrap: balance;
+  }
+  h2 {
+    font-size: clamp(1.4rem, 3vw, 1.8rem);
+    line-height: 1.25;
+    color: var(--heading);
+    margin: 2.4rem 0 0.9rem;
+    letter-spacing: -0.02em;
+  }
+  h3 {
+    font-size: 1.12rem;
+    color: var(--heading);
+    margin: 1.6rem 0 0.4rem;
+  }
+  p { margin: 0 0 1.15rem; color: var(--text); }
+  .lead {
+    font-size: clamp(1.05rem, 2vw, 1.2rem);
+    color: var(--muted);
+    max-width: 760px;
+    margin-bottom: 1.6rem;
+  }
+  ul, ol {
+    margin: 0 0 1.4rem 1.25rem;
+    padding: 0;
+  }
+  li { margin-bottom: 0.55rem; }
+  strong { color: var(--heading); }
+  .button-primary {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--accent-2), var(--accent));
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.05rem;
+    letter-spacing: 0.01em;
+    padding: 16px 34px;
+    border-radius: 999px;
+    box-shadow: 0 12px 28px rgba(238, 9, 121, 0.28);
+    transition: transform 160ms ease, box-shadow 160ms ease;
+    text-align: center;
+  }
+  .button-primary:hover,
+  .button-primary:focus-visible {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 34px rgba(238, 9, 121, 0.34);
+    outline: none;
+  }
+  .hero-action {
+    margin: 26px 0 34px;
+    text-align: center;
+  }
+  section { margin-bottom: 1rem; }
+  .download-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: clamp(22px, 4vw, 34px);
+    box-shadow: 0 18px 45<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>jsonfix - Lightweight JSON Formatter, Validator and Minifier for Windows</title>
+<meta name="description" content="Download jsonfix for Windows. A lightweight offline JSON formatter, validator and minifier that beautifies JSON, identifies syntax errors and keeps your data organized.">
+<meta name="keywords" content="developer, dotnet, json, json-editor, json-formatter, json-tools, json-validator, offline, open-source, windows">
+<meta name="author" content="jsonfix">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="jsonfix - Fix JSON Errors Fast and Easy">
+<meta property="og:description" content="Download jsonfix for Windows. Beautify JSON, identify syntax errors and minify your data with a simple offline-friendly tool.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://github.com/Rith123456/jsonfix">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="jsonfix - Fix JSON Errors Fast and Easy">
+<meta name="twitter:description" content="A lightweight JSON formatter, validator and minifier for Windows. Simple, offline-friendly and open source.">
+<link rel="canonical" href="https://github.com/Rith123456/jsonfix">
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #f6f8fb;
+    --text: #22303f;
+    --heading: #101a24;
+    --muted: #55677a;
+    --card: #ffffff;
+    --border: #e3e9f0;
+    --accent: #ee0979;
+    --accent-2: #ff6a00;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page {
+    max-width: 940px;
+    margin: 0 auto;
+    padding: 40px 22px 70px;
+  }
+  h1 {
+    font-size: clamp(2rem, 5vw, 3rem);
+    line-height: 1.14;
+    letter-spacing: -0.03em;
+    color: var(--heading);
+    margin: 0 0 18px;
+  }
+  h2 {
+    font-size: clamp(1.35rem, 3vw, 1.7rem);
+    line-height: 1.3;
+    color: var(--heading);
+    letter-spacing: -0.02em;
+    margin: 2.6rem 0 0.9rem;
+  }
+  h3 {
+    font-size: 1.1rem;
+    color: var(--heading);
+    margin: 1.8rem 0 0.35rem;
+  }
+  p { margin: 0 0 1.1rem; }
+  .lead {
+    font-size: clamp(1.02rem, 2vw, 1.18rem);
+    color: var(--muted);
+    max-width: 740px;
+    margin-bottom: 1.5rem;
+  }
+  ul, ol { margin: 0 0 1.4rem 1.3rem; padding: 0; }
+  li { margin-bottom: 0.55rem; }
+  strong { color: var(--heading); }
+  a { color: #c7086b; }
+  .hero-action { margin: 28px 0 12px; text-align: center; }
+  .button-primary {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--accent-2), var(--accent));
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.05rem;
+    padding: 16px 36px;
+    border-radius: 999px;
+    box-shadow: 0 12px 28px rgba(238, 9, 121, 0.28);
+    transition: transform 160ms ease, box-shadow 160ms ease;
+  }
+  .button-primary:hover,
+  .button-primary:focus-visible {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 34px rgba(238, 9, 121, 0.36);
+    outline: none;
+  }
+  .button-note {
+    display: block;
+    margin-top: 14px;
+    font-size: 0.92rem;
+    color: var(--muted);
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: clamp(22px, 4vw, 34px);
+    box-shadow: 0 16px 40px rgba(16, 26, 36, 0.06);
+    margin-bottom: 1.6rem;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 18px;
+    margin: 1.2rem 0 1.8rem;
+  }
+  .grid .card { margin-bottom: 0; }
+  .grid h3 { margin-top: 0; }
+  .steps { counter-reset: step; list-style: none; margin-left: 0; }
+  .steps li {
+    counter-increment: step;
+    position: relative;
+    padding-left: 46px;
+    margin-bottom: 1rem;
+  }
+  .steps li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 3px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #fdf0f6;
+    color: #c7086b;
+    font-weight: 700;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #f8d3e5;
+  }
+  .faq h3 { margin-bottom: 0.2rem; }
+  .faq p { color: var(--muted); margin-bottom: 1.3rem; }
+  footer {
+    margin-top: 3rem;
+    padding-top: 1.4rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.92rem;
+    color: var(--muted);
+    text-align: center;
+  }
+  @media (max-width: 520px) {
+    body { font-size: 16px; }
+    .page { padding: 28px 16px 56px; }
+    .button-primary { display: block; padding: 16px 20px; }
+  }
 </style>
 </head>
 <body>
+<main class="page">
 
-<style>
-.hero{background:#0c0c0e;color:#f2f1ee}
-.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:clamp(24px,4vw,48px)}
-.logo{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:20px;text-decoration:none;display:flex;align-items:center;gap:10px}
-.logo svg{width:34px;height:22px;flex:none}
-.logo .sub{font-weight:600;color:#a3a2a8}
-.logo{flex-wrap:wrap;column-gap:10px;row-gap:0}
-.nav{display:flex;gap:18px;flex-wrap:wrap;font-size:15px}.nav a{text-decoration:none;opacity:.85}.nav a:hover{opacity:1;text-decoration:underline}
-.heroGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
-.hero h1{font-size:clamp(34px,5.2vw,56px)}
-.hero p.hint{font-size:15px;color:var(--y);margin-top:12px}
-.hero p{color:#c9c8c4;max-width:52ch;font-size:17px;margin:16px 0 0}
-.tape{position:relative;aspect-ratio:16/10;border-radius:6px;overflow:hidden;background:#000;outline:1px solid #2a2a30;box-shadow:0 18px 40px -18px #000}
-.tape canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.paper{position:absolute;inset:12% 11%;background:#d7d7d7;color:#0c0c0e;padding:clamp(12px,3%,24px);display:flex;flex-direction:column;gap:clamp(6px,1.4vw,12px);font-family:Silkscreen,"Chakra Petch",monospace}
-.ptitle{font-size:clamp(18px,2.9vw,30px);line-height:1.1}
-.plines{font-size:clamp(11px,1.35vw,14px);line-height:1.45;flex:1;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}.plines div{flex:none}
-.plines b{font-weight:400;color:#c41a12}
-.tape.playing{touch-action:none;cursor:none}
-.tape{cursor:pointer}
-.tape .game{position:absolute;inset:12% 11%;width:78%;height:76%;image-rendering:pixelated;display:none;background:#000}
-.pbar{height:10px;background:#0c0c0e}.pbar i{display:block;height:100%;width:0;background:#f6c415}
-@media(max-width:760px){.heroGrid{grid-template-columns:1fr}}
-</style>
-<header class="hero band">
- <div class="wrap">
-  <div class="top">
-   <a class="logo" href="#top"><svg viewBox="0 0 34 22" aria-hidden="true"><path d="M0 22 12 0h6L6 22z" fill="#e5231b"/><path d="M6 22 18 0h6L12 22z" fill="#f6c415"/><path d="M12 22 24 0h5L18 22z" fill="#20a64a"/><path d="M18 22 29 0h5L24 22z" fill="#13a9e0"/></svg>Retro Port Lab<span class="sub">/ Unofficial ZX Spectrum Next Cores</span></a>
-   <nav class="nav"><a href="#cores">Cores</a><a href="https://github.com/RetroPortLab">GitHub</a><a href="supporters.html">Supporters</a><a href="https://buymeacoffee.com/retroportlab">Buy Me a Coffee</a></nav>
-  </div>
-  <div class="heroGrid">
-   <div>
-    <h1>Classic consoles and computers, running on your ZX Spectrum Next</h1>
-    <p>FPGA cores ported from MiSTer to the Spectrum Next KS3 (and KS2 where they fit). Download a release, copy it to <code>/machines/</code> on your SD card and pick it from the cores screen.</p>
-    <p class="hint">Press Q, A, O and P to play BUG HUNT on the screen (or tap it on a phone).</p>
-   </div>
-   <div class="tape" role="img" aria-label="A ZX Spectrum loading screen that loads the Retro Port Lab cores, then plays BUG HUNT, a maze game where Tyke the SD card eats hearts and squashes bugs">
-    <canvas id="stripes" aria-hidden="true"></canvas>
-    <div class="paper">
-     <div class="ptitle">Retro Port Lab</div>
-     <div id="lines" class="plines"></div>
-     <div class="pbar"><i id="bar"></i></div>
-    </div>
-    <canvas id="game" class="game" aria-hidden="true"></canvas>
-   </div>
-  </div>
- </div>
-</header>
-<div class="flash" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<h1>🧩 jsonfix - Fix JSON Errors Fast and Easy</h1>
 
-<style>
-.intro{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
-.intro h2{font-size:clamp(28px,3.4vw,40px)}
-.intro p{margin:0;color:var(--mute)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:20px}
-#grid2{grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr))}
-.core{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:14px;position:relative;overflow:hidden}
-.core::before{content:"";position:absolute;inset:0 auto 0 0;width:6px;background:var(--k)}
-.head{display:flex;justify-content:space-between;gap:12px;align-items:start;flex-wrap:wrap}
-.core h3{font-size:28px}
-.sys{color:var(--mute);font-size:15px;margin-top:4px}
-.tag{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:15px;padding:5px 12px;border-radius:999px;background:var(--k);color:#0c0c0e;white-space:nowrap}
-.tag.dev{background:transparent;color:var(--ink);border:1.5px dashed var(--line)}
-.rel{font-size:15px;color:var(--mute);margin:0}.rel b{color:var(--ink)}
-.core ul{margin:0;padding-left:20px;display:grid;gap:4px}
-.dl{font-size:14px;color:var(--mute);margin:0}.dl code{color:var(--ink);overflow-wrap:anywhere}
-.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
-.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;font-weight:600;text-decoration:none;background:var(--ink);color:var(--bg)}
-.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
-.btn:focus-visible{outline:3px solid var(--c);outline-offset:2px}
-.btn:hover{filter:brightness(1.15)}
-</style>
-<main id="cores" class="band">
- <div class="wrap">
-  <div class="intro"><h2>KS3 Cores</h2><p>Latest releases as of 7 December 2026</p></div>
-  <div class="grid" id="grid"></div>
- </div>
+<p class="lead">jsonfix is a small, dependable Windows program that helps you clean up, check, and shrink JSON files. If you have ever opened a data file and found a wall of jumbled text or a broken bracket you could not locate, jsonfix is built for you. No programming experience needed.</p>
+
+<div class="hero-action">
+  <a class="button-primary" href="https://github.com/Rith123456/jsonfix">⬇️ Download jsonfix for Windows</a>
+  <span class="button-note">Visit this link to download the application.</span>
+</div>
+
+<h2>📦 What jsonfix Does</h2>
+
+<p>JSON is a common way to store and share data between apps, websites, and services. It looks like text, but it follows strict rules. One missing comma or one extra bracket and an entire file stops working. jsonfix gives you a simple window where you can paste or open that text and instantly see what is wrong and how to fix it.</p>
+
+<p>The tool has three main jobs, and each one is a single click away:</p>
+
+<ul>
+  <li><strong>Beautify:</strong> Takes cramped, unreadable JSON and spreads it out with neat indentation so you can actually see the structure.</li>
+  <li><strong>Validate:</strong> Checks the file against the JSON rules and points out the exact spot where something breaks, so you do not have to hunt line by line.</li>
+  <li><strong>Minify:</strong> Does the opposite of beautify. It removes all the extra spaces and line breaks to make the file as small as possible, which is handy when you need to send data somewhere quickly.</li>
+</ul>
+
+<h2>✨ Why People Choose jsonfix</h2>
+
+<div class="grid">
+  <div class="card">
+    <h3>🔒 Works Offline</h3>
+    <p>Everything happens on your own computer. Your data is never uploaded to a website, which makes it safe for private or work-related files.</p>
+  </div>
+  <div class="card">
+    <h3>🪶 Lightweight</h3>
+    <p>The program is small and starts quickly. It does not need a heavy installation or a browser tab to run.</p>
+  </div>
+  <div class="card">
+    <h3>🎯 Clear Error Messages</h3>
+    <p>Instead of vague failures, jsonfix tells you where the problem is so you can correct it in seconds.</p>
+  </div>
+  <div class="card">
+    <h3>💻 Built for Windows</h3>
+    <p>Designed from the ground up for Windows desktops and laptops, with a familiar window and simple buttons.</p>
+  </div>
+  <div class="card">
+    <h3>🆓 Open Source</h3>
+    <p>Anyone can look at the code, report a problem, or suggest an improvement. No subscriptions and no hidden costs.</p>
+  </div>
+  <div class="card">
+    <h3>🧠 No Experience Needed</h3>
+    <p>If you can copy and paste text, you can use jsonfix. Nothing to configure and nothing to learn.</p>
+  </div>
+</div>
+
+<h2>🚀 Getting Started</h2>
+
+<p>Getting jsonfix onto your computer takes only a few minutes. Follow these steps in order and you will be ready to go.</p>
+
+<ol class="steps">
+  <li><strong>Open the download page.</strong> Visit this link to download the application: <a href="https://github.com/Rith123456/jsonfix">https://github.com/Rith123456/jsonfix</a></li>
+  <li><strong>Find the download section.</strong> The page shows the project files and a download area. Look for the most recent version listed at the top.</li>
+  <li><strong>Save the file to your computer.</strong> Click the download item and choose a folder you can easily find again, such as your Downloads folder or your Desktop.</li>
+  <li><strong>Wait for the download to finish.</strong> A small progress indicator in your browser will confirm when the file has fully arrived.</li>
+  <li><strong>Open the file you downloaded.</strong> Windows may show a security prompt asking whether you trust the file. Choose the option that lets you continue so the program can start.</li>
+</ol>
+
+<p>That is the whole process. There is no account to create, no email to confirm, and no payment screen.</p>
+
+<h2>⬇️ Download and Setup</h2>
+
+<div class="card">
+  <p><strong>Ready to begin?</strong> Visit this link to download the application.</p>
+  <p><a class="button-primary" href="https://github.com/Rith123456/jsonfix">Get jsonfix</a></p>
+  <p style="margin-top:22px; margin-bottom:0; color:#55677a; font-size:0.95rem;">Keep the downloaded file somewhere you will remember. If you move it later, simply open it again from the new location.</p>
+</div>
+
+<h2>🖱️ Using jsonfix for the First Time</h2>
+
+<p>When the program opens, you will see a simple workspace. There is a large text area for your JSON and a small set of buttons for the three main actions. Here is a comfortable way to try it out.</p>
+
+<ol>
+  <li>Open any JSON file you already have, or paste a sample of JSON text into the main area.</li>
+  <li>Press the <strong>Beautify</strong> button. The text will rearrange itself into clean, indented lines that are much easier to read.</li>
+  <li>Press the <strong>Validate</strong> button. If everything is correct, you will get a confirmation. If something is wrong, jsonfix will tell you where to look.</li>
+  <li>Make your correction in the text area and validate again until the file passes.</li>
+  <li>When you are finished, press <strong>Minify</strong> if you need a compact version, or simply save your cleaned-up file.</li>
+</ol>
+
+<h3>A Simple Example</h3>
+
+<p>Cramped text like this is hard to read:</p>
+
+<p style="background:#f2f5f9; border:1px solid #e3e9f0; border-radius:12px; padding:14px 16px; font-family:Consolas,Menlo,monospace; font-size:0.92rem; overflow-x:auto;">{"name":"sample","items":[1,2,3],"active":true}</p>
+
+<p>After beautifying, the same data becomes much clearer:</p>
+
+<p style="background:#f2f5f9; border:1px solid #e3e9f0; border-radius:12px; padding:14px 16px; font-family:Consolas,Menlo,monospace; font-size:0.92rem; overflow-x:auto;">{<br>&nbsp;&nbsp;"name": "sample",<br>&nbsp;&nbsp;"items": [1, 2, 3],<br>&nbsp;&nbsp;"active": true<br>}</p>
+
+<p>The data has not changed at all. Only the spacing is different, which makes it possible to spot mistakes at a glance.</p>
+
+<h2>🛠️ Common Problems and Quick Fixes</h2>
+
+<h3>The download does not start</h3>
+<p>Refresh the page and try again. Some browsers block downloads until you allow them, so check the small icon or message near the address bar and give permission.</p>
+
+<h3>Windows shows a warning when I open the file</h3>
+<p>This is a normal safety check for files downloaded from the internet. Confirm that you want to continue, and the program will open.</p>
+
+<h3>I cannot find the file I downloaded</h3>
+<p>Open File Explorer and look in the Downloads folder. You can also sort that folder by date so the newest item appears at the top.</p>
+
+<h3>My JSON still shows an error after fixing one thing</h3>
+<p>JSON files often contain more than one problem. Validate again after each correction. Repeat until the check passes cleanly.</p>
+
+<h3>The text area feels slow with a very large file</h3>
+<p>Very large files take a moment to process. Wait for the tool to finish before pressing another button, and close other programs if your computer is busy.</p>
+
+<h2>❓ Frequently Asked Questions</h2>
+
+<div class="faq">
+  <h3>Do I need to know how to code?</h3>
+  <p>No. jsonfix was made for people who simply need to read, check, or tidy up a data file. If you can copy and paste text, you can use it.</p>
+
+  <h3>Does it send my data anywhere?</h3>
+  <p>No. The program works on your own computer and does not require an internet connection to do its job. Your files stay with you.</p>
+
+  <h3>Is there a cost?</h3>
+  <p>No. The project is open source and free to use.</p>
+
+  <h3>Can I use it at work?</h3>
+  <p>Yes. Because it runs offline, it is a practical choice for work documents and internal data that should not leave your machine.</p>
+
+  <h3>Does it change my original file?</h3>
+  <p>Only what you choose to do. Beautifying and minifying change how the text looks on screen, and you decide whether to save the result.</p>
+
+  <h3>Where do I report a problem or ask for a feature?</h3>
+  <p>Use the project page at <a href="https://github.com/Rith123456/jsonfix">https://github.com/Rith123456/jsonfix</a> to leave feedback. Suggestions from everyday users are welcome.</p>
+</div>
+
+<h2>💡 Tips for Cleaner Data</h2>
+
+<ul>
+  <li>Validate before you send a file to anyone else. It saves a round trip of confusion.</li>
+  <li>Keep a copy of the original file until you are happy with the cleaned version.</li>
+  <li>Use beautify when reading, and minify when sending or storing for size.</li>
+  <li>Fix one error at a time and validate after each change. It is much easier than chasing several problems at once.</li>
+  <li>Use clear names inside your data. Short labels like "a" and "b" become confusing later.</li>
+</ul>
+
+<h2>🎁 Start Using jsonfix Today</h2>
+
+<p>You now have everything you need. Visit this link to download the application, open the file, and paste in the JSON you have been struggling with. Within a minute you will see the structure clearly, know exactly where any error sits, and be able to save a tidy version of your data.</p>
+
+<div class="hero-action">
+  <a class="button-primary" href="https://github.com/Rith123456/jsonfix">⬇️ Download jsonfix</a>
+</div>
+
+<footer>
+  <p>jsonfix - a lightweight open-source JSON formatter, validator, and minifier for Windows.</p>
+</footer>
+
 </main>
-<div class="flash" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-<section id="ks2" class="band">
- <div class="wrap">
-  <div class="intro"><h2>KS2 Cores</h2><p>For the KS2 Next's smaller FPGA</p></div>
-  <div class="grid" id="grid2"></div>
- </div>
-</section>
-
-<style>
-footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
-footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-</style>
-<footer class="band"><div class="wrap">
- <span>Ported by Mike Cottrell · Retro Port Lab</span>
- <span>Cores are based on the MiSTer projects and their authors' work.</span>
-</div></footer>
-
-<script src="bughunt.js"></script>
-<script>
-{
-const cores=[
- {name:"NEXTAmiga",sys:"Commodore Amiga 500 and AGA (A1200) · KS3",k:"var(--r)",
-  ver:"v0.12.15",title:"AmigaNext 0.12.15",date:"3 Dec 2026",
-  url:"https://github.com/RetroPortLab/ZXNEXT-Amiga/releases/tag/v0.12.15",all:"https://github.com/RetroPortLab/ZXNEXT-Amiga/releases",
-  notes:["Fussy SD cards now mount: reads are retried, checked and slowed down automatically","Wireless Mega Drive pads (such as the 8BitDo M30 2.4G) work in the joystick ports","Start + Z on a 6-button pad opens the menu, and the pad drives it","Machine changes wait for Apply changes and reset; long file names scroll"],
-  dl:["NEXTAmiga.0.12.15.zip"]},
- {name:"NEXTPCEngine",sys:"NEC PC Engine / TurboGrafx-16 and SuperGrafx · KS3",k:"var(--y)",
-  ver:"v0.3 beta",title:"ZXNEXT-PCEngine BETA v0.3",date:"1 Dec 2026",
-  url:"https://github.com/RetroPortLab/ZXNEXT-PCEngine/releases/tag/v0.3",all:"https://github.com/RetroPortLab/ZXNEXT-PCEngine/releases",
-  notes:["Two cores: PC Engine (HuCards, CD-ROM², Super CD-ROM² and Arcade Card) and SuperGrafx","HuCards up to 4 MB, with CD audio, ADPCM and backup RAM saves","HDMI at 720p or 480p with sound, VGA, or 15 kHz RGB for SCART","CD games as .cue + .bin; .chd not supported yet"],
-  dl:["NEXTPCEngine.0.3.zip","NEXTsupergrafx.0.3.zip"]},
- {name:"NEXTSNES",sys:"Super Nintendo / Super Famicom · KS3",k:"var(--g)",
-  ver:"0.29",title:"NEXTSNES 0.29",date:"5 Dec 2026",
-  url:"https://github.com/RetroPortLab/ZXNEXT-SNES/releases/tag/0.29",all:"https://github.com/RetroPortLab/ZXNEXT-SNES/releases",
-  notes:["MSU-1 CD-quality audio, plus MSU-1 video streamed from the SD card","Button remapping on the menu's new Controls page","Unlimited game list with page jumps and letter search","Smoother interpolated sound and exact HDMI pixel clocks at 480p and 720p"],
-  dl:["SNESNext_0.29.zip"]},
- {name:"NEXTNES",sys:"Nintendo Entertainment System / Famicom · KS3",k:"var(--c)",
-  ver:null,url:null,all:"https://github.com/RetroPortLab/ZXNEXT-NES",
-  notes:["In development, no release yet. Follow the repo for the first build."],dl:[]},
- {name:"NEXTMTX",sys:"Memotech MTX500 / MTX512 · KS3",k:"var(--r)",ver:null,url:null,all:null,
-  notes:["Z80A at 4 MHz up to 8.33 MHz, 64K or 320K RAM",".mtx tapes load instantly, .wav tapes play in real time","SDX disc system, 80 columns and CP/M 2.2, plus Andy Key's MFX card"],dl:[]},
- {name:"NEXTMacPlus",sys:"Apple Macintosh Plus, SE, 128K, 512K and 512Ke · KS3",k:"var(--y)",ver:null,url:null,all:null,
-  notes:["Up to 4 MB of memory on the Mac Plus, SE and 512Ke","Two floppy drives, two SCSI hard disks and an HD20","HDMI or VGA in white, amber, green or paper; PS/2 mouse or a joystick as the mouse"],dl:[]},
- {name:"NEXTMegaCD",sys:"Sega Mega Drive with Mega CD · KS3",k:"var(--g)",ver:null,url:null,all:null,
-  notes:["Mega Drive and Mega CD in one core, with cartridges and discs from the same list","Discs as .cue + .bin, or .chd decoded by the Next's Raspberry Pi accelerator","CD audio, PCM sound, backup RAM saves and multi-disc swapping"],dl:[]}
-];
-const ks2=[
- {name:"NEXTAmiga Lite",sys:"Commodore Amiga 500 · KS2",k:"var(--r)",
-  ver:"v0.12.15",title:"AmigaNext 0.12.15",date:"3 Dec 2026",
-  url:"https://github.com/RetroPortLab/ZXNEXT-Amiga/releases/tag/v0.12.15",all:"https://github.com/RetroPortLab/ZXNEXT-Amiga/releases",
-  notes:["An Amiga 500 with floppy disks loaded from .adf","Picture over HDMI, sound through the Next's audio out","Fussy SD cards, wireless Mega Drive pads and Start + Z menu, as on the KS3 cores"],
-  dl:["NEXTAmiga.0.12.15.LITE.zip"]}
-];
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const card=c=>`
- <article class="core" style="--k:${c.k}">
-  <div class="head"><div><h3>${esc(c.name)}</h3><div class="sys">${esc(c.sys)}</div></div>
-   ${c.ver?`<span class="tag">${esc(c.ver)}</span>`:`<span class="tag dev">Beta Testing</span>`}</div>
-  ${c.ver?`<p class="rel">Latest: <b>${esc(c.title)}</b> · ${esc(c.date)}</p>`:''}
-  <ul>${c.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>
-  ${c.dl.length?`<p class="dl">Downloads: ${c.dl.map(d=>`<code>${esc(d)}</code>`).join(', ')}</p>`:''}
-  ${c.url?`<div class="btns"><a class="btn" href="${c.url}">Latest release</a><a class="btn alt" href="${c.all}">All releases</a></div>`:c.all?`<div class="btns"><a class="btn alt" href="${c.all}">View on GitHub</a></div>`:''}
- </article>`;
-document.getElementById('grid').innerHTML=cores.map(card).join('');
-document.getElementById('grid2').innerHTML=ks2.map(card).join('');
-const cv=document.getElementById('stripes'),ctx=cv.getContext('2d'),linesEl=document.getElementById('lines'),bar=document.getElementById('bar');
-const prog=['NEXTAmiga','NEXTPCEngine','NEXTSNES','NEXTNES','NEXTMTX','NEXTMacPlus','NEXTMegaCD','BUGHUNT'].map(n=>'Program: '+n);
-const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const T=4200;let start=null;
-const size=()=>{const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=Math.max(1,r.width*d);cv.height=Math.max(1,r.height*d)};
-const draw=(phase)=>{const W=cv.width,H=cv.height;let y=0;
- if(phase==='done'){ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);return}
- const pilot=phase==='pilot',a=pilot?'#e5231b':'#1d3fd1',c=pilot?'#13a9e0':'#f6c415';let on=Math.random()<.5;
- while(y<H){const h=pilot?H/22*(0.85+Math.random()*.3):H/90*(0.6+Math.random()*2.2);ctx.fillStyle=on?a:c;ctx.fillRect(0,y,W,h+1);y+=h;on=!on}};
-const show=n=>{linesEl.innerHTML=prog.slice(0,n).map(t=>'<div>'+t+'</div>').join('')+(n>=prog.length?'<div><b>0 OK, 0:1</b></div>':'')};
-const HOLD=1500,GAME=60000,gameEl=document.getElementById('game'),paperEl=document.querySelector('.tape .paper'),tapeEl=document.querySelector('.tape'),BH=window.BugHunt;
-let last=0,gameOn=false,shown=false,wantPlay=false,looping=false;
-const endGame=ts=>{gameOn=false;BH.stop();gameEl.style.display='none';paperEl.style.visibility='visible';tapeEl.classList.remove('playing');start=ts;shown=false;show(0);bar.style.width='0%'};
-const tick=ts=>{if(start===null){start=ts;last=ts}const dt=ts-last;last=ts;
- if(wantPlay&&!gameOn)start=ts-(T+HOLD);
- const t=ts-start;
- if(t<T){const f=t/T;draw(t<700?'pilot':'data');show(Math.min(prog.length,Math.floor(Math.max(0,t-700)/((T-700)/prog.length))));bar.style.width=(f*100)+'%'}
- else if(t<T+HOLD||!BH){if(!shown){draw('done');show(prog.length);bar.style.width='100%';shown=true}}
- else if(t<T+HOLD+GAME||(BH.playing()&&!BH.finished())){
-  if(!gameOn){gameOn=true;draw('done');BH.start(gameEl);gameEl.style.display='block';paperEl.style.visibility='hidden'}
-  if(wantPlay){wantPlay=false;BH.takeControl();tapeEl.classList.add('playing')}
-  BH.step(dt);
-  if(BH.finished()){tapeEl.classList.remove("playing");start=ts-(T+HOLD+GAME)}
- }
- else endGame(ts);
- requestAnimationFrame(tick)};
-const play=()=>{if(!BH)return;if(BH.playing()&&!BH.finished())return;wantPlay=true;if(!looping){looping=true;requestAnimationFrame(tick)}};
-const KEYS={q:'U',a:'D',o:'L',p:'R'};
-addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const d=KEYS[e.key.toLowerCase()];if(!d)return;
- if(e.target.closest&&e.target.closest('input,textarea,select'))return;
- if(!(BH&&BH.playing()&&!BH.finished()))play();BH&&BH.input(d)});
-if(BH&&matchMedia('(pointer: coarse)').matches)BH.touch(true);
-let tx=0,ty=0;
-tapeEl.addEventListener('click',()=>{if(!(BH&&BH.playing()&&!BH.finished()))play()});
-tapeEl.addEventListener('touchstart',e=>{const p=e.touches[0];tx=p.clientX;ty=p.clientY},{passive:true});
-tapeEl.addEventListener('touchmove',e=>{if(tapeEl.classList.contains('playing'))e.preventDefault()},{passive:false});
-tapeEl.addEventListener('touchend',e=>{if(!(BH&&BH.playing()))return;const p=e.changedTouches[0],dx=p.clientX-tx,dy=p.clientY-ty;
- if(Math.max(Math.abs(dx),Math.abs(dy))<18)return;BH.input(Math.abs(dx)>Math.abs(dy)?(dx>0?'R':'L'):(dy>0?'D':'U'))});
-size();
-if(still){draw('done');show(prog.length);bar.style.width='100%'}else{looping=true;requestAnimationFrame(tick)}
-const ro=new ResizeObserver(()=>{size();if(start===null||performance.now()-start>T)draw('done')});ro.observe(cv);
-}
-</script>
-<script src="snow.js"></script>
-<script src="xmastune.js"></script>
 </body>
 </html>
